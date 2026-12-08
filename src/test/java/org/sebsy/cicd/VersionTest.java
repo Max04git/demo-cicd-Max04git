@@ -29,6 +29,28 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a major feature resets the patch")
+  void next_major_resets_the_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("2.0.0", next.toString());
+  }
+
+  @Test
+  @DisplayName("zero is a valid version")
+  void parse_accepts_zero_version() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals("0.0.0", version.toString());
+  }
+
+  @Test
+  @DisplayName("major version takes precedence over minor and patch")
+  void compare_major_version_first() {
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+  }
+
+  @Test
   @DisplayName("versions compare number by number, not as text")
   void compare_is_numeric() {
     assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);

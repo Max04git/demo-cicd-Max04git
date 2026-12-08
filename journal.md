@@ -43,3 +43,35 @@ Path inexistant
 Le run est encore succes mais aucun artifact présent.
 
 
+## TP 08
+
+Question 1
+Identification des 3 temps
+
+**parse_reads_the_three_numbers** 
+Préparé : version 1.4.2
+Exécuté : Version.parse("1.4.2")
+Vérifié : découpage des 3 chiffres de version 
+
+**next_minor_resets_the_patch**
+Préparé : version 1.4.2
+Exécuté : Version.parse("1.4.2").nextMinor()
+Vérifié : prochain patch
+
+**compare_is_numeric**
+Préparé : versions 1.10.0 et 1.9.0
+Exécuté : Version.parse("1.10.0").compareTo(Version.parse("1.9.0"))
+Vérifié : comparaison de nombre et non text
+
+**parse_rejects_garbage**
+Préparé : version 1.4
+Exécuté : Version.parse("1.4")
+Vérifié : format des dates
+
+
+| Moment  | Tests | Couverture `Version` | Couverture `App` |
+| ------- | ----- | -------------------- | ---------------- |
+| étape 2 | 4      | 72 %                     | 0 %                 |
+| étape 6 |       |                      |                  |
+| étape 8 |       |                      |                  |
+
