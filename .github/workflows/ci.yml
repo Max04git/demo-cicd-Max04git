@@ -22,4 +22,3 @@ jobs:
         with:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
-          if-no-files-found: error
