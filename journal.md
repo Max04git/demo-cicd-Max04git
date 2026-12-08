@@ -37,3 +37,9 @@ Artifact version
 }
 ```
 
+Question 10
+Path inexistant
+`Warning: No files were found with the provided path: target/mdr/demo-cicd-*.jar. No artifacts will be uploaded.`
+Le run est encore succes mais aucun artifact présent.
+
+
