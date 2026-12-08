@@ -29,5 +29,11 @@ Error: Process completed with exit code 1.
 La seule branch qui compile est la build(25)
 
 
-
+Question 9 
+Artifact version
+```json
+{
+  "version": "0.1.0-SNAPSHOT"
+}
+```
 
