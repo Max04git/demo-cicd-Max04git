@@ -72,6 +72,13 @@ Vérifié : format des dates
 | Moment  | Tests | Couverture `Version` | Couverture `App` |
 | ------- | ----- | -------------------- | ---------------- |
 | étape 2 | 4      | 72 %                     | 0 %                 |
-| étape 6 |       |                      |                  |
-| étape 8 |       |                      |                  |
+| étape 6 | 6      | 77 %                     | 0 %                 |
+| étape 8 | 8      | 88 %                     | 0 %                 |
 
+
+
+Question 7
+Plugin JaCoCo
+Prédiction: La couverture est inférieur à 80% donc il y aura une validation des tests failed
+Résultat : 7 tests passent, mais JaCoCo bloque le build avec 77 % de couverture.
+`Coverage checks have not been met`

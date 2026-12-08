@@ -61,4 +61,18 @@ class VersionTest {
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
   }
+
+  @Test
+  @DisplayName("a patch increments one")
+  void next_patch_increments_patch() {
+    assertEquals("1.4.3", Version.parse("1.4.2").nextPatch().toString());
+  }
+
+
+  @Test
+  @DisplayName("versions compare the patch when major and minor are equal")
+  void compare_patch_when_major_and_minor_are_equal() {
+    assertTrue(Version.parse("1.2.4").compareTo(Version.parse("1.2.3")) > 0);
+  }
+
 }
