@@ -121,3 +121,9 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+Question 11:
+Les tags présents:
+ - `main`
+ - `sha`
+Le main designera une autre image lors du prochain merge sur main.
