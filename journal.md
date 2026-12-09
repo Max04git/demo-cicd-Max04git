@@ -94,3 +94,30 @@ Prédiction, le bouton de merge devrait pas être cliquable, et le message devra
 Résultat:
 All checks have failed
 et le bouton merge n'est pas cliquable
+
+## TP 09
+
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         | 443MB       |
+| taille de `maven:3.9-eclipse-temurin-25`      | 689MB       |
+| contexte avant `.dockerignore` (étape 5)      | 613B       |
+| contexte après `.dockerignore`                | 7.24kB       |
+| premier build en CI (étape 7)                 | 1m 17s       |
+| second build en CI                            | 29s       |
+| visibilité du paquet à sa création (étape 12) |        |
+
+
+Question 4
+Instruction cached
+Prédiction modification app.java : c'est la ligne `COPY --from=build /app/target/demo-cicd-*.jar app.jar`
+Résultat : #11 [build 5/6] COPY src ./src
+Prédiction modification pom.xml : c'est la ligne `COPY pom.xml .`
+Résultat : #9 [build 3/6] COPY pom.xml .
+
+Question 9:
+```
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
