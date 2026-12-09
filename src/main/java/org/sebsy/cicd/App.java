@@ -52,11 +52,6 @@ public final class App {
     return Integer.parseInt(raw.strip());
   }
 
-  /** Temporary SpotBugs exercise: String values must not be compared with {@code ==}. */
-  static boolean spotbugsExercise(String status) {
-    return status == "UP";
-  }
-
   /** The jar manifest holds the version; a run from the IDE has none, hence the fallback. */
   static String version() {
     String fromManifest = App.class.getPackage().getImplementationVersion();
