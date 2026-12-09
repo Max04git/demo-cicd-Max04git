@@ -9,6 +9,7 @@ jobs:
     permissions:
       contents: read
       checks: write      # dorny/test-reporter publie son rapport comme un check
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version:  "${{ matrix.java }}", cache: maven }
       - run: mvn -B verify
-
+      - run: exit 1 # Test erreur, à supprimer
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
         with:
@@ -33,3 +34,7 @@ jobs:
           name: Tests (JDK ${{ matrix.java }})   # obligatoire, et distinct par JDK
           path: target/surefire-reports/*.xml
           reporter: java-junit
+
+      - name: Ouvrir une Issue en cas d'échec sur main
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        run: gh issue create --title "Échec CI - run"
