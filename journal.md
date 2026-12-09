@@ -82,3 +82,15 @@ Plugin JaCoCo
 Prédiction: La couverture est inférieur à 80% donc il y aura une validation des tests failed
 Résultat : 7 tests passent, mais JaCoCo bloque le build avec 77 % de couverture.
 `Coverage checks have not been met`
+
+Question 12
+SpotBugs
+[ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.spotbugsExercise(String) [org.sebsy.cicd.App] At App.java:[line 57] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+Lien du run : https://github.com/Max04git/demo-cicd-Max04git/actions/runs/48279392942?pr=4
+
+Question 18
+Ruleset
+Prédiction, le bouton de merge devrait pas être cliquable, et le message devrait être test fail
+Résultat:
+All checks have failed
+et le bouton merge n'est pas cliquable
