@@ -105,7 +105,7 @@ et le bouton merge n'est pas cliquable
 | contexte après `.dockerignore`                | 7.24kB       |
 | premier build en CI (étape 7)                 | 1m 17s       |
 | second build en CI                            | 29s       |
-| visibilité du paquet à sa création (étape 12) |        |
+| visibilité du paquet à sa création (étape 12) | Public       |
 
 
 Question 4
@@ -121,3 +121,9 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+Question 11:
+Les tags présents:
+ - `main`
+ - `sha`
+Le main designera une autre image lors du prochain merge sur main.
