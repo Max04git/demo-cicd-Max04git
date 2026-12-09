@@ -127,3 +127,40 @@ Les tags présents:
  - `main`
  - `sha`
 Le main designera une autre image lors du prochain merge sur main.
+
+# TP 10
+
+Question 1
+Trouver SHA:
+```
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25 refs/tags/v0.36.0^{}
+ ```
+
+Le commit à utiliser est ed142fd0673e97e23eac54620cfb913e5ce36c25.
+
+Question 2
+La CVE la plus grave:
+Vulnerability : CVE-2021-44228
+Library : org.apache.logging.log4j:log4j-core (app.jar)
+Severity : CRITICAL
+Status : fixed
+Installed Version : 2.14.1     
+Fixed Version : 2.15.0, 2.3.1, 2.12.2
+
+Nombre de vulnérabilité total:
+Total: 3 (HIGH: 1, CRITICAL: 2)
+
+Question 5
+CVE corrigé:
+Prédiction: je pense que le scan passera au vert car j'ai mis une des dernière version. Sauf si il y a d'autres vulnérabilités.
+Résultat : Total: 3 (HIGH: 3, CRITICAL: 0). Elles concernent le système de l'image (libc-bin, libc6, locales) `CVE-2026-136270`
+
+Question 10
+Action SHA
+Chaque action tierce porte un SHA hors actions/* et github/*
+
+Question 13
+Ligne purl de log4j-core : `pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar`
+Nombre de composants : 2 (log4j-core, log4j-api)
+JUnit est écarté du pom.xml car il est déclaré dans `<scope>test</scope>`.
