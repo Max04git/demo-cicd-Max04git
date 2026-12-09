@@ -139,3 +139,17 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25 refs/tags/v0.36.0^{}
 
 Le commit à utiliser est ed142fd0673e97e23eac54620cfb913e5ce36c25.
 
+Question 2
+La CVE la plus grave:
+Vulnerability : CVE-2021-44228
+Library : org.apache.logging.log4j:log4j-core (app.jar)
+Severity : CRITICAL
+Status : fixed
+Installed Version : 2.14.1     
+Fixed Version : 2.15.0, 2.3.1, 2.12.2
+
+Nombre de vulnérabilité total:
+Total: 3 (HIGH: 1, CRITICAL: 2)
+
+
+
