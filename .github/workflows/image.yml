@@ -40,6 +40,7 @@ jobs:
           vuln-type: 'library'
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
+          trivyignores: .trivyignore
 
       - name: Scan operating system
         if: always()
@@ -51,6 +52,7 @@ jobs:
           exit-code: '0'
           format: sarif
           output: trivy-os.sarif
+          trivyignores: .trivyignore
 
       - name: Publish OS scan report
         if: always()
