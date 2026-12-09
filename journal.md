@@ -159,3 +159,8 @@ Résultat : Total: 3 (HIGH: 3, CRITICAL: 0). Elles concernent le système de l'i
 Question 10
 Action SHA
 Chaque action tierce porte un SHA hors actions/* et github/*
+
+Question 13
+Ligne purl de log4j-core : `pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar`
+Nombre de composants : 2 (log4j-core, log4j-api)
+JUnit est écarté du pom.xml car il est déclaré dans `<scope>test</scope>`.
