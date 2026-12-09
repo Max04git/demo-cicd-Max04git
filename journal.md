@@ -151,5 +151,7 @@ Fixed Version : 2.15.0, 2.3.1, 2.12.2
 Nombre de vulnérabilité total:
 Total: 3 (HIGH: 1, CRITICAL: 2)
 
-
-
+Question 5
+CVE corrigé:
+Prédiction: je pense que le scan passera au vert car j'ai mis une des dernière version. Sauf si il y a d'autres vulnérabilités.
+Résultat : Total: 3 (HIGH: 3, CRITICAL: 0). Elles concernent le système de l'image (libc-bin, libc6, locales) `CVE-2026-136270`
