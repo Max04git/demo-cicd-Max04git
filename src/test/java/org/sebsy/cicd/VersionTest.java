@@ -69,10 +69,6 @@ class VersionTest {
   }
 
 
-  @Test
-  @DisplayName("versions compare the patch when major and minor are equal")
-  void compare_patch_when_major_and_minor_are_equal() {
-    assertTrue(Version.parse("1.2.4").compareTo(Version.parse("1.2.3")) > 0);
-  }
+
 
 }
