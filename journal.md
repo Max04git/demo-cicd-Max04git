@@ -155,3 +155,7 @@ Question 5
 CVE corrigé:
 Prédiction: je pense que le scan passera au vert car j'ai mis une des dernière version. Sauf si il y a d'autres vulnérabilités.
 Résultat : Total: 3 (HIGH: 3, CRITICAL: 0). Elles concernent le système de l'image (libc-bin, libc6, locales) `CVE-2026-136270`
+
+Question 10
+Action SHA
+Chaque action tierce porte un SHA hors actions/* et github/*
