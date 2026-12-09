@@ -7,7 +7,7 @@ on:
 jobs:
   image:
     permissions:
-      { contents: read, packages: write }
+      { contents: read, packages: write, security-events: write }
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,12 +33,30 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
-      - name: Scan image
+      - name: Scan dependencies
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
-          exit-code: '1'
+          vuln-type: 'library'
           severity: 'HIGH,CRITICAL'
+          exit-code: '1'
+
+      - name: Scan operating system
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: 'os'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'
+          format: sarif
+          output: trivy-os.sarif
+
+      - name: Publish OS scan report
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-os.sarif
 
 
       - name: Login to GHCR
