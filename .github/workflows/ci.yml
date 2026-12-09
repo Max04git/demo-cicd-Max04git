@@ -6,6 +6,9 @@ on:
   pull_request: null
 jobs:
   build:
+    permissions:
+      contents: read
+      checks: write      # dorny/test-reporter publie son rapport comme un check
     strategy:
       fail-fast: false
       matrix:
@@ -23,3 +26,10 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
+      # … checkout, setup-java, mvn -B verify …
+      - uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+        if: always()
+        with:
+          name: Tests (JDK ${{ matrix.java }})   # obligatoire, et distinct par JDK
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
